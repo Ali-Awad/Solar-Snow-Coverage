@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Nov 18 09:47:54 2024
+
+@author: aawad
+"""
+"""
+#Please make sure the vertical axes of the images and labels matches
+#the selected images have to correspond to the split in the original folder only and not necessarily to the splits of other models
+#Please place the labels inside the 'labels' folder in the root directory. the labels must have the same vertical resolution as the images.
+"""
+from PIL import Image
+import os
+import numpy as np
+import matplotlib.pyplot as plt
+import glob
+from combine_img import *
+from generate_labels import generate_label
+
+root_dir = "./Solar"
+extension = 'jpg'
+save_dir = "./Solar"
+#models = ["Original", "ACDC", "TEBCF", "AutoEnh", "ACCE_D", "HFM", "MMLE", "ROP", "SPDF", "UNTV", "WWPE"]
+#selected = ["Sample #1", "Sample #1", "Sample #1", "Sample #1", "Sample #1"]
+selected = ["11", "12", "13", "14", "15"]
+models = ['Detection', 'Segmentation']
+
+
+title = []
+title.append(generate_label(["Sample #1"], label_size=(606, 200), fontSize=200)[0])
+title.append(generate_label(["Sample #2"], label_size=(606, 200), fontSize=200)[0])
+title.append(generate_label(["Sample #3"], label_size=(606, 200), fontSize=200)[0])
+title.append(generate_label(["Sample #4"], label_size=(606, 200), fontSize=200)[0])
+title.append(generate_label(["Sample #5"], label_size=(606, 200), fontSize=200)[0])
+titles = combine_images(columns=len(title), space=20, images=title)
+
+filler = generate_label([""], label_size=(200, 200), fontSize=200)[0]
+full_title = combine_images(columns=2, space=20, images=[filler, titles])
+
+images=[]
+#images.append(generate_label(
+#    [""], label_size=(full_title.size[1], 200), fontSize=200, rotation=90)[0])
+for model in models:
+    images.append(generate_label([model], label_size=(
+        1020, 200), fontSize=130, rotation=90)[0])
+    for image in selected:
+        images.append(Image.open(f'{root_dir}/{model}/{image}.{extension}'))
+        
+images = combine_images(columns=4, space=20, images = images)
+
+
+#figure = combine_images(columns=1, space=30, images=[full_title, images])
+
+
+figure = np.asarray(images)
+plt.imsave(f'{save_dir}/Goby.jpeg',
+           figure, cmap=None, format='jpeg')
