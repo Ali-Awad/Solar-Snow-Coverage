@@ -4,6 +4,11 @@
 *.mat
 *.pickle
 *.pkl
+*.pt
+
+# Datasets and checkpoints (too large for git)
+datasets/
+checkpoints/
 
 # Python
 __pycache__/
@@ -20,3 +25,5 @@ desktop.ini
 .vscode/
 *.swp
 
+# OS
+.DS_Store
